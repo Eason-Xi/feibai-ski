@@ -1,0 +1,3 @@
+// 离线渲染音效三层，存成 32 位浮点。node sfx.mjs 输出目录
+import { open } from './browser.mjs'; import { mkdirSync, writeFileSync } from 'fs';
+const dir = process.argv[2]; mkdirSync(dir, { recursive: true }); const s = await open(64, 36); s.ref.onBlob = async (b, n) => writeFileSync(`${dir}/${n}`, b); const t = Date.now(); const r = await s.p.evaluate(() => film.sound({})); writeFileSync(dir + '/cues.json', JSON.stringify(r.cues, null, 1)); console.log('音效', r.sec, '秒，峰值', JSON.stringify(r.peak), '事件', r.cues.length, '用时', ((Date.now() - t) / 1000).toFixed(0), '秒，报错', s.errs.length); console.log(r.cues.map((c) => `${c.shot}:${c.type}@拍${(c.sec / 0.6).toFixed(2)}`).join(' ')); await s.close();

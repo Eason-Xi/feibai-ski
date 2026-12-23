@@ -1,0 +1,2 @@
+// 机位体检：node clear.mjs
+import { open } from './browser.mjs'; const s = await open(64, 36); const R = await s.p.evaluate(() => film.clear()); for (const r of R) { const bad = r.snow < 0.3 || r.tree < 1.2 || r.net < 0.6; console.log(`${bad ? '!!' : '  '} ${r.id} 离雪面最近 ${r.snow.toFixed(2)} 米（第 ${r.snowAt} 格） 离枝条 ${r.tree > 1e6 ? '很远' : r.tree.toFixed(1) + ' 米（第 ' + r.treeAt + ' 格）'} 离护网 ${r.net > 1e6 ? '很远' : r.net.toFixed(1) + ' 米（第 ' + r.netAt + ' 格）'}`); } await s.close();

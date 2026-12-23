@@ -1,0 +1,16 @@
+# macOS / Editor
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.vscode/
+.idea/
+
+# Dependencies & temp build artifacts
+node_modules/
+*.tmp
+
+# Large media & generated preview artifacts (not required to run or build the game)
+飞白-宣传片*.mp4
+截图/
+video/fonts/*.otf

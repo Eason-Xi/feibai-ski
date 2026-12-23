@@ -1,0 +1,4 @@
+import { Track, TAKES } from './takes.js';
+for (const id of process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(TAKES)) { const t0 = Date.now(), T = new Track(id), r = T.run; console.log(`\n## ${id} 用时${r.time.toFixed(2)} 过门${r.passed} 漏${r.missed} 摔${r.falls} 最高${(r.topSpeed*3.6).toFixed(0)} d${r.s.d.toFixed(0)} 停在${T.end.toFixed(1)}s 算了${Date.now()-t0}ms`);
+  console.log(T.events.filter((e) => !['gate', 'takeoff', 'pop'].includes(e.type) && !(e.type === 'land' && e.airT < 0.15)).map((e) => `${e.type}@${e.t.toFixed(2)}s d${e.sd.toFixed(0)}${e.airT ? ` air${e.airT.toFixed(2)} turns${e.turns}` : ''}`).join(' | '));
+  let l = ''; for (let t = 0; t < T.end; t += 5) { const s = T.at(t); l += `${t}s d${s.d.toFixed(0)} ${(s.speed*3.6).toFixed(0)}km/h${T.c.endless ? ' 日照' + (s.sun*100).toFixed(0) : ''} | `; } console.log(l); }
